@@ -1,0 +1,16 @@
+{
+    "test_accuracy": 90.98,
+    "top3_accuracy": 98.93,
+    "macro_precision": 91.37,
+    "macro_recall": 91.13,
+    "macro_f1": 91.15,
+    "weighted_precision": 91.09,
+    "weighted_recall": 90.98,
+    "weighted_f1": 90.93,
+    "total_test_samples": 654,
+    "total_correct_samples": 595,
+    "total_incorrect_samples": 59,
+    "num_classes": 15,
+    "test_dataset_path": "dataset\\processed_subset\\test",
+    "has_data_leakage": false
+}

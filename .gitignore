@@ -50,3 +50,12 @@ htmlcov/
 
 # Never upload viva questions
 VIVA_QUESTIONS.md
+
+scratch_imagenet_classes.json
+
+# Node dependencies
+node_modules/
+
+# Python cache
+__pycache__/
+*.py[cod]

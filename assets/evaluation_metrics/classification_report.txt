@@ -1,0 +1,86 @@
+===========================================================================
+   AI-POWERED CROP DISEASE ADVISOR - COMPREHENSIVE MODEL EVALUATION REPORT
+===========================================================================
+
+1. EXECUTIVE SUMMARY
+   - Evaluation Dataset: Genuinely separate unseen test split
+   - Total Test Images:  654
+   - Correctly Classified: 595 (90.98%)
+   - Incorrectly Classified: 59 (9.02%)
+   - Top-1 Test Accuracy:  90.98%
+   - Top-3 Test Accuracy:  98.93%
+   - Macro F1-Score:       91.15%
+   - Weighted F1-Score:    90.93%
+
+2. COMPLETE CLASSIFICATION REPORT (PRECISION, RECALL, F1-SCORE)
+                                             precision    recall  f1-score   support
+
+             Pepper - bell - Bacterial spot       0.93      0.93      0.93        45
+                    Pepper - bell - healthy       0.93      0.93      0.93        45
+                      Potato - Early blight       0.98      0.96      0.97        45
+                       Potato - Late blight       0.92      0.98      0.95        45
+                           Potato - healthy       1.00      0.96      0.98        24
+                      Tomato Bacterial spot       0.81      0.96      0.88        45
+                        Tomato Early blight       0.82      0.82      0.82        45
+                         Tomato Late blight       0.95      0.89      0.92        45
+                           Tomato Leaf Mold       0.89      0.91      0.90        45
+                  Tomato Septoria leaf spot       0.88      0.84      0.86        45
+Tomato Spider mites Two spotted spider mite       0.87      0.89      0.88        45
+                       Tomato - Target Spot       0.87      0.73      0.80        45
+    Tomato - Tomato YellowLeaf - Curl Virus       0.93      0.93      0.93        45
+               Tomato - Tomato mosaic virus       0.96      0.98      0.97        45
+                             Tomato healthy       0.96      0.96      0.96        45
+
+                                   accuracy                           0.91       654
+                                  macro avg       0.91      0.91      0.91       654
+                               weighted avg       0.91      0.91      0.91       654
+
+
+3. PER-CLASS ERROR ANALYSIS & CONFUSION MODES
+   • Pepper - bell - Bacterial spot:
+       Total: 45 | Correct: 42 | Errors: 3 | Accuracy: 93.33%
+       Top Confusion: Pepper - bell - healthy (3)
+   • Pepper - bell - healthy:
+       Total: 45 | Correct: 42 | Errors: 3 | Accuracy: 93.33%
+       Top Confusion: Pepper - bell - Bacterial spot (2)
+   • Potato - Early blight:
+       Total: 45 | Correct: 43 | Errors: 2 | Accuracy: 95.56%
+       Top Confusion: Potato - Late blight (2)
+   • Potato - Late blight:
+       Total: 45 | Correct: 44 | Errors: 1 | Accuracy: 97.78%
+       Top Confusion: Tomato Early blight (1)
+   • Potato - healthy:
+       Total: 24 | Correct: 23 | Errors: 1 | Accuracy: 95.83%
+       Top Confusion: Potato - Late blight (1)
+   • Tomato Bacterial spot:
+       Total: 45 | Correct: 43 | Errors: 2 | Accuracy: 95.56%
+       Top Confusion: Tomato Leaf Mold (1)
+   • Tomato Early blight:
+       Total: 45 | Correct: 37 | Errors: 8 | Accuracy: 82.22%
+       Top Confusion: Tomato Leaf Mold (3)
+   • Tomato Late blight:
+       Total: 45 | Correct: 40 | Errors: 5 | Accuracy: 88.89%
+       Top Confusion: Tomato Early blight (3)
+   • Tomato Leaf Mold:
+       Total: 45 | Correct: 41 | Errors: 4 | Accuracy: 91.11%
+       Top Confusion: Tomato Late blight (1)
+   • Tomato Septoria leaf spot:
+       Total: 45 | Correct: 38 | Errors: 7 | Accuracy: 84.44%
+       Top Confusion: Tomato Bacterial spot (3)
+   • Tomato Spider mites Two spotted spider mite:
+       Total: 45 | Correct: 40 | Errors: 5 | Accuracy: 88.89%
+       Top Confusion: Tomato - Target Spot (2)
+   • Tomato - Target Spot:
+       Total: 45 | Correct: 33 | Errors: 12 | Accuracy: 73.33%
+       Top Confusion: Tomato Early blight (3)
+   • Tomato - Tomato YellowLeaf - Curl Virus:
+       Total: 45 | Correct: 42 | Errors: 3 | Accuracy: 93.33%
+       Top Confusion: Tomato Bacterial spot (2)
+   • Tomato - Tomato mosaic virus:
+       Total: 45 | Correct: 44 | Errors: 1 | Accuracy: 97.78%
+       Top Confusion: Tomato Early blight (1)
+   • Tomato healthy:
+       Total: 45 | Correct: 43 | Errors: 2 | Accuracy: 95.56%
+       Top Confusion: Tomato Spider mites Two spotted spider mite (1)
+
+===========================================================================
