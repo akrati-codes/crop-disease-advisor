@@ -1,0 +1,52 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*.log
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Dataset
+dataset/
+
+# Model files (large files)
+*.keras
+*.h5
+*.weights.h5
+models/checkpoints/
+
+# Kaggle credentials and secrets
+kaggle.json
+.kaggle/
+.env
+.streamlit/secrets.toml
+
+# Backup files
+*_backup.py
+
+# IDE and OS
+.vscode/
+.DS_Store
+Thumbs.db
+
+
+# Node.js and React
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Temporary files
+*.tmp
+*.bak
+
+# Never upload viva questions
+VIVA_QUESTIONS.md
