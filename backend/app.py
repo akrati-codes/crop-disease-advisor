@@ -130,9 +130,19 @@ def create_app() -> Flask:
     app.config["MAX_CONTENT_LENGTH"] = 16 * 1024 * 1024  # 16 MB upload cap
 
     CORS(
-        app,
-        resources={r"/api/*": {"origins": ["http://localhost:5173", "http://127.0.0.1:5173"]}},
-    )
+    app,
+    resources={
+        r"/api/*": {
+            "origins": [
+                "https://crop-disease-advisor.vercel.app",
+                "http://localhost:5173",
+                "http://127.0.0.1:5173",
+            ],
+            "methods": ["GET", "POST", "OPTIONS"],
+            "allow_headers": ["Content-Type"],
+        }
+    },
+)
 
     # Pre-load the singleton predictor once at startup
     predictor = get_predictor()
