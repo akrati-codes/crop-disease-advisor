@@ -15,6 +15,15 @@ export const API_BASE_URL = (
 export function apiUrl(path) {
   return `${API_BASE_URL}${path}`;
 }
+export function resolveImageUrl(path) {
+  if (!path) return '';
+
+  if (path.startsWith('http://') || path.startsWith('https://')) {
+    return path;
+  }
+
+  return apiUrl(path);
+}
 
 export async function fetchMetrics() {
   const res = await fetch(apiUrl('/api/metrics'));

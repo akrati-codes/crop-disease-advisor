@@ -1,5 +1,10 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { fetchSamples, predictBenchmarkSample, predictUploadedLeaf } from '../api/client';
+import { useState, useRef, useEffect } from 'react';
+import {
+  fetchSamples,
+  predictBenchmarkSample,
+  predictUploadedLeaf,
+  resolveImageUrl
+} from '../api/client';
 import DiagnosisResult from '../components/DiagnosisResult';
 
 export default function DetectionPage() {
@@ -97,7 +102,7 @@ export default function DetectionPage() {
     activeMode === 'upload'
       ? uploadPreviewUrl
       : activeMode === 'sample'
-      ? selectedSampleObj.image_url
+      ? resolveImageUrl(selectedSampleObj.image_url)
       : null;
 
   const handleAnalyze = async () => {
