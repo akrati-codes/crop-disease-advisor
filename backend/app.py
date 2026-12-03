@@ -27,6 +27,7 @@ ASSETS_DIR = os.path.join(PROJECT_ROOT, "assets")
 UI_ASSETS_DIR = os.path.join(ASSETS_DIR, "ui")
 METRICS_DIR = os.path.join(ASSETS_DIR, "evaluation_metrics")
 TEST_DATASET_DIR = os.path.join(PROJECT_ROOT, "dataset", "processed_subset", "test")
+SAMPLE_IMAGES_DIR = os.path.join(ASSETS_DIR, "sample_images")
 
 ALLOWED_EXTENSIONS = {"jpg", "jpeg", "png"}
 ALLOWED_UI_FILES = {
@@ -108,22 +109,20 @@ def _get_pathology_badge(class_name: str, is_healthy: bool) -> str:
     return "🦠 Fungal Infection"
 
 
+
 def _resolve_sample_file(sample_id: str) -> Optional[Tuple[str, str]]:
-    """Resolves a whitelisted benchmark sample ID to `(directory, filename)` without exposing paths."""
+    """Resolves a whitelisted benchmark sample ID to its local sample image."""
     sample = SAMPLE_LOOKUP.get(sample_id)
     if not sample:
         return None
-    sample_dir = os.path.join(TEST_DATASET_DIR, sample["class_dir"])
-    if not os.path.isdir(sample_dir):
-        return None
-    files = sorted(
-        f for f in os.listdir(sample_dir)
-        if f.rsplit(".", 1)[-1].lower() in ALLOWED_EXTENSIONS
-    )
-    if not files:
-        return None
-    return sample_dir, files[0]
 
+    sample_filename = f"sample_{sample['class_dir']}.jpg"
+    sample_path = os.path.join(SAMPLE_IMAGES_DIR, sample_filename)
+
+    if not os.path.isfile(sample_path):
+        return None
+
+    return SAMPLE_IMAGES_DIR, sample_filename
 
 def create_app() -> Flask:
     """Application factory initializing Flask, CORS, error handlers, and REST endpoints."""
