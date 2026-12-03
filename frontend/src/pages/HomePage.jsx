@@ -1,4 +1,5 @@
 import React from 'react';
+import { apiUrl } from '../api/client';
 
 export default function HomePage({ onNavigate }) {
   return (
@@ -19,7 +20,7 @@ export default function HomePage({ onNavigate }) {
           </p>
         </div>
         <div className="hero-image-box">
-          <img src="/api/assets/ui/hero_leaf.jpg" alt="Botanical Leaf" />
+          <img src={apiUrl('/api/assets/ui/hero_leaf.jpg')} alt="Botanical Leaf" />
         </div>
       </div>
 
@@ -84,7 +85,7 @@ export default function HomePage({ onNavigate }) {
 
       <div className="grid-3">
         <div className="crop-card">
-          <img src="/api/assets/ui/pepper_crop.jpg" className="crop-card-img" alt="Bell Pepper" />
+          <img src={apiUrl('/api/assets/ui/pepper_crop.jpg')} className="crop-card-img" alt="Bell Pepper" />
           <div className="crop-card-body">
             <h4 className="crop-card-title">Bell Pepper</h4>
             <p className="crop-card-sci">Capsicum annuum</p>
@@ -96,7 +97,7 @@ export default function HomePage({ onNavigate }) {
         </div>
 
         <div className="crop-card">
-          <img src="/api/assets/ui/potato_crop.jpg" className="crop-card-img" alt="Potato" />
+          <img src={apiUrl('/api/assets/ui/potato_crop.jpg')} className="crop-card-img" alt="Potato" />
           <div className="crop-card-body">
             <h4 className="crop-card-title">Potato</h4>
             <p className="crop-card-sci">Solanum tuberosum</p>
@@ -109,7 +110,7 @@ export default function HomePage({ onNavigate }) {
         </div>
 
         <div className="crop-card">
-          <img src="/api/assets/ui/tomato_crop.jpg" className="crop-card-img" alt="Tomato" />
+          <img src={apiUrl('/api/assets/ui/tomato_crop.jpg')} className="crop-card-img" alt="Tomato" />
           <div className="crop-card-body">
             <h4 className="crop-card-title">Tomato</h4>
             <p className="crop-card-sci">Solanum lycopersicum</p>

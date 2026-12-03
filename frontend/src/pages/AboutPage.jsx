@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { fetchMetrics } from '../api/client';
+import { fetchMetrics, apiUrl } from '../api/client';
 
 const DEFAULT_METRICS = {
   test_accuracy: 90.98,
@@ -158,7 +158,7 @@ Dense Softmax Output (15 Disease Classes)`}</pre>
           <h3 style={{ margin: '0 0 14px 0' }}>📈 Evaluation &amp; Performance Plots</h3>
           <div className="plot-card">
             <img
-              src="/api/assets/metrics/training_curves.png"
+              src={apiUrl('/api/assets/metrics/training_curves.png')}
               alt="Training vs Validation Accuracy & Loss Curves"
             />
             <div className="plot-caption">Training vs Validation Accuracy &amp; Loss Curves</div>
@@ -190,7 +190,7 @@ Dense Softmax Output (15 Disease Classes)`}</pre>
           {cmTab === 'raw' ? (
             <div className="plot-card">
               <img
-                src="/api/assets/metrics/confusion_matrix.png"
+                src={apiUrl('/api/assets/metrics/confusion_matrix.png')}
                 alt="Confusion Matrix across all 15 Classes on Unseen Test Data (Raw Counts)"
               />
               <div className="plot-caption">
@@ -200,7 +200,7 @@ Dense Softmax Output (15 Disease Classes)`}</pre>
           ) : (
             <div className="plot-card">
               <img
-                src="/api/assets/metrics/confusion_matrix_normalized.png"
+                src={apiUrl('/api/assets/metrics/confusion_matrix_normalized.png')}
                 alt="Normalized Confusion Matrix (Per-Class Recall %)"
               />
               <div className="plot-caption">Normalized Confusion Matrix (Per-Class Recall %)</div>
