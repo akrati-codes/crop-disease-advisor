@@ -29,7 +29,7 @@ CENTROID_PATH = os.path.join(BASE_DIR, "models", "leaf_feature_centroid.npy")
 SUPPORTED_CROP_SIMILARITY_THRESHOLD: float = 0.52
 
 # Minimum similarity for genuine botanical foliar manifold (under 0.31 indicates non-plant surfaces)
-MIN_BOTANICAL_SIMILARITY_THRESHOLD: float = 0.31
+MIN_BOTANICAL_SIMILARITY_THRESHOLD: float = 0.45
 
 # Pre-defined ImageNet class groups for non-plant entity verification
 # 1. Electronics, Gadgets & Clocks

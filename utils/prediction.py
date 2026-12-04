@@ -137,8 +137,14 @@ class CropDiseasePredictor:
                     "pil_image": pil_img
                 }
 
-            # Step 3: Run inference for Category C (Supported Crops)
-            raw_predictions = self.model(tensor, training=False).numpy()[0]
+            # Step 3: Reuse MobileNetV2 features for disease classification
+            # Avoid running the MobileNetV2 backbone a second time.
+            features = np.expand_dims(cat_result["features"], axis=0)
+
+            raw_predictions = self.model.get_layer("Classification_Head")(
+                features,
+                training=False
+            ).numpy()[0]
 
             # Step 4: Extract sorted indices (highest probability first)
             sorted_indices = np.argsort(raw_predictions)[::-1]
