@@ -251,6 +251,32 @@ def classify_image_category(
     top1_prob = 0.0
     manuf_object_prob = 0.0
 
+
+    # FAST REJECTION: Reject obvious non-leaf images before TensorFlow inference
+    foliar_ratio = color_stats.get("foliar_pixel_ratio", 0.0)
+    green_ratio = color_stats.get("green_pigment_ratio", 0.0)
+
+    has_biological_texture = (edge_ratio >= 0.010) or (lap_var >= 30.0)
+    is_directionally_natural = (dir_ratio <= 2.8)
+    has_sufficient_foliar_area = (
+        (foliar_ratio >= 0.05) or (green_ratio >= 0.05)
+    )
+
+    if not (
+        has_biological_texture
+        and is_directionally_natural
+        and has_sufficient_foliar_area
+    ):
+        return {
+            "category": "CATEGORY_A",
+            "is_valid_plant": False,
+            "is_supported_crop": False,
+            "similarity": 0.0,
+            "color_stats": color_stats,
+            "message": "Invalid Image Detected! Please upload a clear image of a crop leaf."
+        }
+
+
     # -------------------------------------------------------------
     # STAGE 5: Dual-Gate Manifold & Positive Botanical Verification
     # -------------------------------------------------------------
@@ -276,13 +302,14 @@ def classify_image_category(
     # Cosine similarity >= 0.52 indicates embedding matches the Solanaceae crop centroid.
     if cosine_sim >= SUPPORTED_CROP_SIMILARITY_THRESHOLD:
         return {
-            "category": "CATEGORY_C",
-            "is_valid_plant": True,
-            "is_supported_crop": True,
-            "similarity": round(cosine_sim, 4),
-            "color_stats": color_stats,
-            "message": "Supported crop leaf verified."
-        }
+        "category": "CATEGORY_C",
+        "is_valid_plant": True,
+        "is_supported_crop": True,
+        "similarity": round(cosine_sim, 4),
+        "color_stats": color_stats,
+        "message": "Supported crop leaf verified.",
+        "features": features
+    }
 
     # Gate 2: Positive Botanical Verification for Category B (Unsupported Plants)
     # When cosine_sim < 0.52, the image does NOT match supported crops.

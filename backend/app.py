@@ -133,11 +133,7 @@ def create_app() -> Flask:
     app,
     resources={
         r"/api/*": {
-            "origins": [
-                "https://crop-disease-advisor.vercel.app",
-                "http://localhost:5173",
-                "http://127.0.0.1:5173",
-            ],
+            "origins": "*",
             "methods": ["GET", "POST", "OPTIONS"],
             "allow_headers": ["Content-Type"],
         }
@@ -299,7 +295,20 @@ def create_app() -> Flask:
             }), 400
 
         buffer = io.BytesIO(image_bytes)
-        raw_res = predictor.predict(buffer)
+        try:
+            raw_res = predictor.predict(buffer)
+            return jsonify(_serialize_prediction(raw_res)), 200
+
+        except Exception as e:
+            app.logger.exception("Prediction failed")
+            return jsonify({
+                "success": False,
+                "category": "CATEGORY_A",
+                "is_confident": False,
+                "is_leaf": False,
+                "is_supported_crop": False,
+                "error_message": "Unable to process this image. Please upload a clear JPG, JPEG, or PNG leaf photo."
+            }), 200
         return jsonify(_serialize_prediction(raw_res))
 
     return app
