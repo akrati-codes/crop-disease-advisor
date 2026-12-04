@@ -239,85 +239,14 @@ def classify_image_category(
         }
 
     # -------------------------------------------------------------
-    # STAGE 4: Deep ImageNet Object & Entity Verification
+    # STAGE 4: Memory-Safe Object Verification
     # -------------------------------------------------------------
+    # Avoid loading a second ImageNet MobileNetV2 model.
+    # Stage 2, Stage 3 and Stage 5 remain active.
+
     top1_idx = -1
     top1_prob = 0.0
     manuf_object_prob = 0.0
-
-    try:
-        import tensorflow as tf
-        img_model = get_imagenet_validator()
-        img_224 = pil_img.convert("RGB").resize((224, 224))
-        x_img = np.expand_dims(tf.keras.applications.mobilenet_v2.preprocess_input(np.array(img_224, dtype=np.float32)), 0)
-        in_preds = img_model(x_img, training=False).numpy()[0]
-
-        top1_idx = int(np.argmax(in_preds))
-        top1_prob = float(in_preds[top1_idx])
-
-        gadget_prob = float(np.sum(in_preds[list(GADGET_CLASSES)]))
-        vehicle_prob = float(np.sum(in_preds[list(VEHICLE_CLASSES)]))
-        structure_prob = float(np.sum(in_preds[list(STRUCTURE_CLASSES)]))
-        manuf_object_prob = float(np.sum(in_preds[list(MANUFACTURED_OBJECT_CLASSES)]))
-
-        top_pet_prob = float(np.max(in_preds[list(DOMESTIC_PET_CLASSES)]))
-        top_person_prob = float(np.max(in_preds[list(PERSON_APPAREL_CLASSES)]))
-
-        # 4a. Electronic gadgets (phones, laptops, monitors, clocks)
-        if gadget_prob > 0.15 or top1_idx in GADGET_CLASSES:
-            return {
-                "category": "CATEGORY_A",
-                "is_valid_plant": False,
-                "is_supported_crop": False,
-                "similarity": 0.0,
-                "color_stats": color_stats,
-                "message": "Invalid Image Detected! Electronic device or screen detected. Please upload a crop leaf photo."
-            }
-
-        # 4b. Domestic pets & animals (Requires targeted pet prediction, not diffuse noise across 135 classes)
-        if (top1_idx in DOMESTIC_PET_CLASSES and top1_prob >= 0.18) or (top_pet_prob >= 0.22):
-            return {
-                "category": "CATEGORY_A",
-                "is_valid_plant": False,
-                "is_supported_crop": False,
-                "similarity": 0.0,
-                "color_stats": color_stats,
-                "message": "Invalid Image Detected! Animal detected. Please upload a clear image of a crop leaf."
-            }
-
-        # 4c. People & clothing (Requires genuine apparel class, puzzle class excluded)
-        if (top1_idx in PERSON_APPAREL_CLASSES and top1_prob >= 0.15) or (top_person_prob >= 0.20):
-            return {
-                "category": "CATEGORY_A",
-                "is_valid_plant": False,
-                "is_supported_crop": False,
-                "similarity": 0.0,
-                "color_stats": color_stats,
-                "message": "Invalid Image Detected! Human subject or clothing detected. Please upload a crop leaf photo."
-            }
-
-        # 4d. Vehicles & structures
-        if vehicle_prob > 0.20 or top1_idx in VEHICLE_CLASSES:
-            return {
-                "category": "CATEGORY_A",
-                "is_valid_plant": False,
-                "is_supported_crop": False,
-                "similarity": 0.0,
-                "color_stats": color_stats,
-                "message": "Invalid Image Detected! Vehicle detected. Please upload a crop leaf photo."
-            }
-        if structure_prob > 0.20 or top1_idx in STRUCTURE_CLASSES:
-            return {
-                "category": "CATEGORY_A",
-                "is_valid_plant": False,
-                "is_supported_crop": False,
-                "similarity": 0.0,
-                "color_stats": color_stats,
-                "message": "Invalid Image Detected! Building or architecture detected. Please upload a crop leaf photo."
-            }
-    except Exception:
-        # Fallback if ImageNet inference is unavailable
-        pass
 
     # -------------------------------------------------------------
     # STAGE 5: Dual-Gate Manifold & Positive Botanical Verification
