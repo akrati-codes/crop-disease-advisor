@@ -188,7 +188,10 @@ def classify_image_category(
         else:
             centroid = None
 
-    rgb_arr = np.array(pil_img.convert("RGB"))
+    # Memory-safe image for validation only
+    analysis_img = pil_img.convert("RGB").copy()
+    analysis_img.thumbnail((512, 512), Image.Resampling.BILINEAR)
+    rgb_arr = np.asarray(analysis_img, dtype=np.uint8)
 
     # -------------------------------------------------------------
     # STAGE 2: Basic Image Quality, Artifact & Texture Checks
@@ -206,7 +209,7 @@ def classify_image_category(
         }
 
     # Texture descriptor extraction
-    texture_stats = analyze_foliar_texture(pil_img)
+    texture_stats = analyze_foliar_texture(analysis_img)
     lap_var = texture_stats["lap_var"]
     edge_ratio = texture_stats["edge_ratio"]
     dir_ratio = texture_stats["dir_ratio"]
@@ -225,7 +228,7 @@ def classify_image_category(
     # -------------------------------------------------------------
     # STAGE 3: Multi-Hue Botanical Foliar Spectrum Analysis
     # -------------------------------------------------------------
-    has_botanical_presence, color_stats = check_botanical_presence(pil_img)
+    has_botanical_presence, color_stats = check_botanical_presence(analysis_img)
     color_stats.update(texture_stats)
 
     if color_stats.get("is_document_like", False) or not has_botanical_presence:
